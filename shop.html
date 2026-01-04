@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grandma's Pickles | Authentic Homemade Taste</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="icon">🥒</span> Grandma's Pickles
+        </div>
+        <nav>
+            <a href="index.html" class="active">Shop</a>
+            <a href="#">Our Story</a>
+            <a href="cart.html" class="cart-btn">
+                Cart <span id="cart-count" class="badge">0</span>
+            </a>
+            <a href="#" class="login-btn">Login</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Sun-Dried, Spiced & Sealed with Love</h1>
+            <p>Authentic Bangladeshi pickles made from traditional recipes.</p>
+            <button class="cta-btn" onclick="scrollToShop()">Order a Jar</button>
+        </div>
+    </section>
+
+    <main class="container" id="shop-section">
+        
+        <aside class="sidebar">
+            <h3>Filter By Taste</h3>
+            <ul>
+                <li><input type="checkbox" id="cat-sweet" onchange="filterProducts()"> <label for="cat-sweet">Sweet & Sour</label></li>
+                <li><input type="checkbox" id="cat-spicy" onchange="filterProducts()"> <label for="cat-spicy">Extra Spicy</label></li>
+                <li><input type="checkbox" id="cat-oil" onchange="filterProducts()"> <label for="cat-oil">Mustard Oil Base</label></li>
+            </ul>
+        </aside>
+
+        <section class="content">
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search for 'Garlic', 'Mango', 'Chili'..." onkeyup="handleSearch(this.value)">
+                <div class="ai-badge">✨ AI Powered</div>
+            </div>
+
+            <div id="product-grid" class="product-grid">
+                </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Grandma's Pickles. Fresh from Dhaka.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

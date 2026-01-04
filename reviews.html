@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Pickle store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reviews.css">
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Pickle Kingdom</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="reviews.html" style="text-decoration: underline;">Reviews</a>
+        </nav>
+        <div>
+            <span class="login-btn">My Account</span>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <h1>Customer Feedback</h1>
+        <p>See what others are saying or share your spicy experience!</p>
+    </header>
+
+    <div class="container review-container">
+        
+        <div class="review-sidebar">
+            <div class="review-form-card">
+                <h3>Write a Review</h3>
+                
+                <div class="form-group">
+                    <label for="product-select">Select Product</label>
+                    <select id="product-select" onchange="filterReviewsByProduct()">
+                        <option value="all">-- Select a Pickle --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="star-rating-input" id="star-container">
+                        <span class="star-input" data-value="1">★</span>
+                        <span class="star-input" data-value="2">★</span>
+                        <span class="star-input" data-value="3">★</span>
+                        <span class="star-input" data-value="4">★</span>
+                        <span class="star-input" data-value="5">★</span>
+                    </div>
+                    <div id="rating-text" class="rating-helper">Click to rate</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-comment">Your Experience</label>
+                    <textarea id="review-comment" rows="5" placeholder="How was the taste? Was it spicy enough?"></textarea>
+                </div>
+
+                <button class="add-btn" onclick="submitReview()">Submit Feedback</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="reviews-header">
+                <h2 id="reviews-title">All Reviews</h2>
+                <div class="sort-options">
+                    <select id="sort-reviews" onchange="sortReviews()">
+                        <option value="newest">Newest First</option>
+                        <option value="highest">Highest Rated</option>
+                        <option value="lowest">Lowest Rated</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="review-stats" id="review-stats">
+                </div>
+
+            <div id="reviews-list" class="reviews-list">
+                </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Pickle Kingdom. All rights reserved.
+    </footer>
+
+    <script src="app.js"></script>
+    <script src="reviews.js"></script>
+</body>
+</html>

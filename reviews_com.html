@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Pickle Kingdom</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"> -->
+    
+    <style>
+        /* --- 1. GLOBAL STYLES (From style.css) --- */
+        :root {
+            --pickle-green: #556B2F;
+            --fresh-green: #6b8c21;
+            --mustard: #FFDB58;
+            --earth-brown: #5D4037;
+            --cream: #FDFBF7;
+            --gray: #f4f4f4;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--cream); color: #333; }
+        h1, h2, h3, .logo { font-family: 'Merriweather', serif; }
+
+        /* Navbar */
+        .navbar {
+            background-color: var(--pickle-green);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; }
+        .navbar nav a { color: white; text-decoration: none; margin-left: 20px; font-weight: 500; }
+        .login-btn { border: 1px solid white; padding: 5px 15px; border-radius: 20px; cursor: pointer; }
+
+        /* Footer */
+        footer { text-align: center; padding: 20px; background: var(--earth-brown); color: white; margin-top: 50px; }
+
+        /* --- 2. REVIEW PAGE SPECIFIC STYLES (From reviews.css) --- */
+        .page-header {
+            background-color: var(--mustard);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--earth-brown);
+        }
+
+        .container {
+            display: flex;
+            max-width: 1200px;
+            margin: 40px auto;
+            gap: 30px;
+            padding: 0 20px;
+            align-items: flex-start;
+        }
+
+        /* Sidebar Form */
+        .review-sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 20px;
+        }
+
+        .review-form-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .review-form-card h3 {
+            color: var(--pickle-green);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--gray);
+            padding-bottom: 10px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--earth-brown); }
+        
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+        select:focus, textarea:focus { outline: none; border-color: var(--pickle-green); }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--pickle-green);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        .add-btn:hover { background-color: var(--fresh-green); }
+
+        /* Star Inputs */
+        .star-rating-input { display: flex; gap: 5px; cursor: pointer; }
+        .star-input { font-size: 2rem; color: #ddd; transition: 0.2s; }
+        .star-input:hover { transform: scale(1.1); }
+        .star-input.active { color: var(--mustard); }
+        .rating-helper { font-size: 0.8rem; color: #777; margin-top: 5px; }
+
+        /* Review Content Area */
+        .content { flex: 1; }
+        
+        .reviews-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        /* Stats Box */
+        .review-stats {
+            background: #e8f5e9; /* Light green tint */
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid #c8e6c9;
+        }
+        .average-score { font-size: 2.5rem; font-weight: bold; color: var(--pickle-green); }
+
+        /* Review Card */
+        .review-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .rc-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+        .rc-user { display: flex; align-items: center; gap: 10px; }
+        .rc-avatar {
+            width: 40px; height: 40px;
+            background-color: var(--fresh-green);
+            color: white;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold;
+        }
+        .rc-meta h4 { margin: 0; font-size: 1rem; color: var(--earth-brown); }
+        .rc-meta span { font-size: 0.8rem; color: #888; }
+        .rc-rating { color: var(--mustard); font-size: 1.2rem; }
+        .rc-body { color: #555; line-height: 1.6; }
+        .rc-product-badge {
+            display: inline-block;
+            background-color: var(--gray);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            margin-top: 10px;
+            color: #666;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .review-sidebar { width: 100%; position: static; margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="logo">Pickle Kingdom</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="shop.html">Shop</a>
+            <a href="reviews.html" style="text-decoration: underline;">Reviews</a>
+        </nav>
+        <div>
+            <span class="login-btn">My Account</span>
+        </div>
+    </div>
+
+    <header class="page-header">
+        <h1>Customer Feedback</h1>
+        <p>See what others are saying or share your spicy experience!</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="review-sidebar">
+            <div class="review-form-card">
+                <h3>Write a Review</h3>
+                
+                <div class="form-group">
+                    <label for="product-select">Select Product</label>
+                    <select id="product-select" onchange="filterReviewsByProduct()">
+                        <option value="all">-- Select a Pickle --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Your Rating</label>
+                    <div class="star-rating-input" id="star-container">
+                        <span class="star-input" data-value="1">★</span>
+                        <span class="star-input" data-value="2">★</span>
+                        <span class="star-input" data-value="3">★</span>
+                        <span class="star-input" data-value="4">★</span>
+                        <span class="star-input" data-value="5">★</span>
+                    </div>
+                    <div id="rating-text" class="rating-helper">Click to rate</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="review-comment">Your Experience</label>
+                    <textarea id="review-comment" rows="5" placeholder="How was the taste? Was it spicy enough?"></textarea>
+                </div>
+
+                <button class="add-btn" onclick="submitReview()">Submit Feedback</button>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="reviews-header">
+                <h2 id="reviews-title">All Reviews</h2>
+                <select id="sort-reviews" style="width: auto;" onchange="sortReviews()">
+                    <option value="newest">Newest First</option>
+                    <option value="highest">Highest Rated</option>
+                    <option value="lowest">Lowest Rated</option>
+                </select>
+            </div>
+
+            <div class="review-stats" id="review-stats">
+                </div>
+
+            <div id="reviews-list">
+                </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2025 Pickle Kingdom. All rights reserved.
+    </footer>
+
+    <script>
+        // --- 1. DATA (Mock Database) ---
+        const mockProducts = [
+            { id: 1, name: "Spicy Mango Pickle" },
+            { id: 2, name: "Sweet Lime Pickle" },
+            { id: 3, name: "Garlic Chili Bomb" },
+            { id: 4, name: "Mixed Vegetable Pickle" }
+        ];
+
+        let mockReviews = [
+            {
+                review_id: "REV-1001",
+                product_id: 1,
+                user_name: "Rahim U.",
+                rating: 5,
+                comment: "Absolutely authentic taste! Reminds me of my grandmother's recipe.",
+                date: "2024-12-28"
+            },
+            {
+                review_id: "REV-1002",
+                product_id: 1,
+                user_name: "Karim B.",
+                rating: 4,
+                comment: "Very tasty but a bit too much oil for my preference.",
+                date: "2025-01-01"
+            },
+            {
+                review_id: "REV-1003",
+                product_id: 3,
+                user_name: "SpicyLover99",
+                rating: 5,
+                comment: "This is pure fire! Loved it, but definitely not for the weak hearted.",
+                date: "2025-01-02"
+            }
+        ];
+
+        let currentRating = 0;
+
+        // --- 2. INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            populateProductSelect();
+            loadReviews(); 
+            initStarRating();
+        });
+
+        // --- 3. FUNCTIONS ---
+
+        function populateProductSelect() {
+            const select = document.getElementById('product-select');
+            mockProducts.forEach(p => {
+                const option = document.createElement('option');
+                option.value = p.id;
+                option.textContent = p.name;
+                select.appendChild(option);
+            });
+        }
+
+        function initStarRating() {
+            const stars = document.querySelectorAll('.star-input');
+            const text = document.getElementById('rating-text');
+
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    currentRating = parseInt(this.getAttribute('data-value'));
+                    updateStarVisuals(currentRating);
+                    text.innerText = `You rated: ${currentRating} Star${currentRating > 1 ? 's' : ''}`;
+                });
+            });
+        }
+
+        function updateStarVisuals(rating) {
+            const stars = document.querySelectorAll('.star-input');
+            stars.forEach(star => {
+                const val = parseInt(star.getAttribute('data-value'));
+                if (val <= rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function filterReviewsByProduct() {
+            const selectedProdId = document.getElementById('product-select').value;
+            loadReviews(selectedProdId);
+        }
+
+        function sortReviews() {
+            filterReviewsByProduct(); // Reloads with current filter + new sort
+        }
+
+        function loadReviews(filterProductId = "all") {
+            const list = document.getElementById('reviews-list');
+            const title = document.getElementById('reviews-title');
+            const statsContainer = document.getElementById('review-stats');
+            
+            list.innerHTML = "";
+            
+            // Filter
+            let filtered = mockReviews;
+            if (filterProductId !== "all") {
+                filtered = mockReviews.filter(r => r.product_id === parseInt(filterProductId));
+                const prod = mockProducts.find(p => p.id == filterProductId);
+                title.innerText = prod ? `Reviews for ${prod.name}` : "Reviews";
+            } else {
+                title.innerText = "All Reviews";
+            }
+
+            // Sort
+            const sortType = document.getElementById('sort-reviews').value;
+            if (sortType === 'newest') {
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (sortType === 'highest') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            } else if (sortType === 'lowest') {
+                filtered.sort((a, b) => a.rating - b.rating);
+            }
+
+            // Stats
+            updateStats(filtered, statsContainer);
+
+            // Render
+            if (filtered.length === 0) {
+                list.innerHTML = `<p style="text-align:center; color:#777; padding:20px;">No reviews found.</p>`;
+                return;
+            }
+
+            filtered.forEach(r => {
+                const product = mockProducts.find(p => p.id === r.product_id);
+                const productName = product ? product.name : "Unknown Product";
+
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                card.innerHTML = `
+                    <div class="rc-header">
+                        <div class="rc-user">
+                            <div class="rc-avatar">${r.user_name.charAt(0)}</div>
+                            <div class="rc-meta">
+                                <h4>${r.user_name}</h4>
+                                <span>${r.date}</span>
+                            </div>
+                        </div>
+                        <div class="rc-rating">
+                            ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+                        </div>
+                    </div>
+                    <div class="rc-body">${r.comment}</div>
+                    <div class="rc-product-badge">Product: ${productName}</div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function updateStats(reviews, container) {
+            if(reviews.length === 0) {
+                container.style.display = 'none';
+                return;
+            }
+            container.style.display = 'flex';
+            const avg = reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviews.length;
+            
+            container.innerHTML = `
+                <div>
+                    <span class="average-score">${avg.toFixed(1)}</span>
+                    <div style="font-size:0.8rem; color:#555;">out of 5</div>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-weight:bold; color:#5D4037;">${reviews.length} Customer Ratings</div>
+                    <div style="font-size:0.85rem; color:#666;">Based on selected filters</div>
+                </div>
+            `;
+        }
+
+        function submitReview() {
+            const prodId = document.getElementById('product-select').value;
+            const comment = document.getElementById('review-comment').value;
+            
+            if (prodId === "all") { alert("Please select a product."); return; }
+            if (currentRating === 0) { alert("Please select a rating."); return; }
+
+            const newReview = {
+                review_id: "REV-" + Date.now(),
+                product_id: parseInt(prodId),
+                user_name: "Guest User",
+                rating: currentRating,
+                comment: comment,
+                date: new Date().toISOString().split('T')[0]
+            };
+
+            mockReviews.unshift(newReview);
+            alert("Review Submitted!");
+            
+            // Reset
+            document.getElementById('review-comment').value = "";
+            currentRating = 0;
+            updateStarVisuals(0);
+            document.getElementById('rating-text').innerText = "Click to rate";
+            
+            loadReviews(prodId); // Refresh list
+        }
+    </script>
+</body>
+</html>

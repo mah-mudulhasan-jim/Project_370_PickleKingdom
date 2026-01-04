@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Order | Grandma's Pickles</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color:white; text-decoration:none;">
+                <span class="icon">🥒</span> Grandma's Pickles
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="#" class="active">My Order</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Order Status</h1>
+        <p>Track your delivery and view details.</p>
+    </div>
+
+    <main class="container order-container">
+        
+        <div id="order-details" class="order-card">
+            <div class="order-header">
+                <div>
+                    <span class="order-id">Order #<span id="o-id">...</span></span>
+                    <div class="order-date" id="o-date">...</div>
+                </div>
+                <div class="order-status-badge" id="o-status">Loading...</div>
+            </div>
+
+            <hr>
+
+            <div class="order-items-section">
+                <h3>Items Ordered</h3>
+                <div id="order-items-list">
+                    </div>
+            </div>
+
+            <hr>
+
+            <div class="order-summary-section">
+                <div class="summary-row">
+                    <span>Payment Method:</span>
+                    <strong id="o-payment">...</strong>
+                </div>
+                
+                <div id="coupon-display" class="summary-row coupon-row hidden">
+                    <span>Coupon Applied (<span id="c-code"></span>):</span>
+                    <span class="discount-text">-৳<span id="c-amount">0</span></span>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total Amount:</span>
+                    <span>৳<span id="o-total">0.00</span></span>
+                </div>
+            </div>
+            
+            <div class="order-actions">
+                <button class="btn-outline">Download Invoice</button>
+                <button class="btn-primary">Track Shipment</button>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Grandma's Pickles. Fresh from Dhaka.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadUserOrder);
+    </script>
+</body>
+</html>

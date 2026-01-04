@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart | Grandma's Pickles</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,700;1,400&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color:white; text-decoration:none;">
+                <span class="icon">🥒</span> Grandma's Pickles
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Shop</a>
+            <a href="#" class="active">Cart <span id="cart-count" class="badge">0</span></a>
+            <a href="#" class="login-btn">Login</a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <div class="page-header">
+        <h1>Shopping Cart</h1>
+        <p>Review your jars before checkout.</p>
+    </div>
+
+    <main class="container cart-container">
+        
+        <section class="cart-items" id="cart-items-container">
+            <p>Loading cart...</p>
+        </section>
+
+        <aside class="cart-summary">
+            <h3>Order Summary</h3>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal-price">৳0.00</span>
+            </div>
+            
+            <div class="summary-row">
+                <span>Shipping</span>
+                <span>৳60.00</span>
+            </div>
+
+            <div class="coupon-section">
+                <input type="text" id="coupon-code" placeholder="Enter Coupon">
+                <button onclick="applyCoupon()">Apply</button>
+            </div>
+            <p id="coupon-message"></p>
+
+            <hr>
+
+            <div class="summary-row total">
+                <span>Total</span>
+                <span id="total-price">৳0.00</span>
+            </div>
+
+            <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            <a href="index.html" class="continue-shopping">← Continue Shopping</a>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Grandma's Pickles. Fresh from Dhaka.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Inline init specifically for this page
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCartPage();
+        });
+    </script>
+</body>
+</html>

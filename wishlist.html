@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | Grandma's Pickles</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <a href="index.html" style="color:white; text-decoration:none;">
+                <span class="icon">🥒</span> Grandma's Pickles
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Shop</a>
+            <a href="cart.html">Cart</a>
+            <a href="#" class="active">Wishlist <span id="wishlist-count" class="badge">0</span></a>
+            <a href="login.html" class="login-btn">Login</a>
+        </nav>
+    </header>
+
+    <div class="page-header wishlist-header">
+        <h1>Upcoming Delights</h1>
+        <p>Save these future jars to get notified when they launch!</p>
+    </div>
+
+    <main class="container">
+        <div id="wishlist-grid" class="product-grid">
+            <p style="text-align:center; width:100%;">Loading your future favorites...</p>
+        </div>
+
+        <div id="empty-wishlist" class="empty-state hidden">
+            <h3>Your wishlist is empty!</h3>
+            <p>Check out our <a href="#">Upcoming Releases</a> section to add some.</p>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Grandma's Pickles. Fresh from Dhaka.</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', loadWishlist);
+    </script>
+</body>
+</html>
